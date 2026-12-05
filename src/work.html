@@ -1,0 +1,76 @@
+<!-- title: Work · Jacinda Linderman -->
+<header class="page-head">
+  <p class="eyebrow">Work</p>
+  <h1>Pipelines, maps and applied AI</h1>
+  <p class="lede">Mostly built at PolicyMap. Client work stays private, so these describe the systems and link to public writing.</p>
+</header>
+
+<h2 id="engineering">Engineering</h2>
+<div class="cards two">
+  <article class="card" id="pipeline">
+    <div class="kicker">Production · AWS</div>
+    <h3>Boundary data pipeline</h3>
+    <p>Validates, repairs and packages client boundary files for loading, with one human approval step. Runs on S3, ECS Fargate and EventBridge, shipped through company CI/CD.</p>
+    <p class="figure">~300 automated tests</p>
+    <ul class="tags"><li>Python</li><li>AWS</li><li>OpenTofu</li><li>pytest</li></ul>
+  </article>
+  <article class="card">
+    <div class="kicker">Library + desktop app</div>
+    <h3>Geospatial toolkit</h3>
+    <p>Turns any boundary file into a loader-ready bundle in minutes instead of days. On one client's delivery it caught invalid geometry in 4 of 29 datasets.</p>
+    <p class="figure">Days → minutes</p>
+    <ul class="tags"><li>GeoPandas</li><li>shapely</li></ul>
+  </article>
+  <article class="card">
+    <div class="kicker">Migration</div>
+    <h3>SQL Server to Snowflake</h3>
+    <p>Moved most of the team's recurring client pipelines from SQL Server and SSIS to Snowflake (stages, stored procedures, layered schemas), with runbooks so teammates can run them.</p>
+    <ul class="tags"><li>Snowflake</li><li>SQL</li></ul>
+  </article>
+  <article class="card" id="catalog">
+    <div class="kicker">Public data</div>
+    <h3>Local government data catalog</h3>
+    <p>A national catalog of open-data sources plus council districts verified city by city, with a refresh check that re-verified 275 maps with no false alarms.</p>
+    <p class="figure">329,386 sources · 28,046 portals</p>
+    <ul class="tags"><li>Python</li><li>Socrata</li><li>CKAN</li><li>ArcGIS REST</li></ul>
+  </article>
+</div>
+
+<h2 id="ai">Applied AI</h2>
+<div class="cards two">
+  <article class="card">
+    <div class="kicker">Proof of concept</div>
+    <h3>AI map interpretation</h3>
+    <p>Uses the Claude API to read a PolicyMap map and explain what it shows in plain language, plus a site-builder prototype on PolicyMap's MCP server.</p>
+    <ul class="tags"><li>Claude API</li><li>MCP</li><li>Jupyter</li></ul>
+  </article>
+  <article class="card">
+    <div class="kicker">Team adoption</div>
+    <h3>Claude rollout at PolicyMap</h3>
+    <p>Co-lead the company rollout and trained the data team to use Claude Code in day-to-day data work.</p>
+    <ul class="tags"><li>Claude Code</li><li>Training</li></ul>
+  </article>
+</div>
+
+<h2 id="writing">Writing</h2>
+<p class="meta">11 posts on the PolicyMap blog, 2022–2026. <a href="https://www.policymap.com/about/our-team#jacinda-linderman">My PolicyMap team profile →</a></p>
+<ul class="entries dated">
+  <li><span class="year">Sep 2026<br>Elections</span><h3><a href="https://www.policymap.com/blog/a-deeper-look-at-gerrymandering">A Deeper Look at Gerrymandering</a></h3><p class="meta">Part 1 of a three-part series: what gerrymandering is and how it works.</p></li>
+  <li><span class="year">Sep 2026<br>Elections</span><h3><a href="https://www.policymap.com/blog/solutions-to-gerrymandering">Solutions to Gerrymandering</a></h3><p class="meta">Part 2: what can be done about it.</p></li>
+  <li><span class="year">Sep 2026<br>Elections</span><h3><a href="https://www.policymap.com/blog/redistricting-tracker">Redistricting Tracker: What Changed in 2025 and 2026</a></h3><p class="meta">Part 3: a running tracker of mid-decade redistricting, updated November 2026.</p></li>
+  <li><span class="year">Jun 2026<br>Health</span><h3><a href="https://www.policymap.com/blog/social-drivers-of-health-in-oncology">Social Drivers of Health in Oncology: What Place-Based Data Reveals About Cancer Care Access</a></h3></li>
+  <li><span class="year">Mar 2026<br>Health</span><h3><a href="https://www.policymap.com/blog/rural-health-transformation-program">A $50 Billion Program to Transform Rural Health. Here’s Where It’s Needed Most.</a></h3></li>
+  <li><span class="year">Oct 2025<br>Housing</span><h3><a href="https://www.policymap.com/blog/chicago-housing-supply-affordability">Analyzing Housing Supply and Affordability in Chicago Neighborhoods</a></h3><p class="meta">Housing gap estimates against home values: where scarcity drives costs and where oversupply signals disinvestment.</p></li>
+  <li><span class="year">Aug 2025<br>Health</span><h3><a href="https://www.policymap.com/blog/treatment-adherence-geographic-risk-factors">Market Intelligence: Geographic Risk Factors for Treatment Non-Adherence</a></h3><p class="meta">Why adherence swings across urban, suburban and rural markets, with Pennsylvania districts as case studies.</p></li>
+  <li><span class="year">Sep 2023<br>Climate</span><h3><a href="https://www.policymap.com/blog/flood-risks-population-density-property-values-florida">Mapping the Interplay of Flood Risks, Population Density, and Property Values in Southern Florida</a></h3></li>
+  <li><span class="year">Jul 2023<br>Economy</span><h3><a href="https://www.policymap.com/blog/economic-recovery-trackin-vacancy-data">Tracking Economic Rebound After COVID-19 with Vacancy Data</a></h3></li>
+  <li><span class="year">Jul 2022<br>Health</span><h3><a href="https://www.policymap.com/blog/cdc-places-data-population-analysis-community-health-conditions-risk">Access Local Health Data with CDC PLACES</a></h3></li>
+  <li><span class="year">Jun 2022<br>Education</span><h3><a href="https://www.policymap.com/blog/grade-school-internet-and-computer-access-acs-data">Understand Grade-Schoolers’ Internet and Computer Access in an Era of Remote Education Using New ACS Data</a></h3></li>
+</ul>
+
+<h2 id="talks">Talks</h2>
+<ul class="entries dated">
+  <li><span class="year">Oct 2026<br>Build Toledo</span><h3>Digging Deeper: Where and What Are Toledo's Housing Gaps</h3><p class="meta">Lunch presentation, Build Toledo Housing Development Summit: tract-level housing gaps for developers and builders.</p></li>
+  <li><span class="year">May 2026<br>CTAA Expo</span><h3>Analyzing public transit access with PolicyMap</h3><p class="meta">Workshop session, Community Transportation Association of America 2026 Expo, Omaha.</p></li>
+  <li><span class="year">Dec 2025<br>ULI Washington</span><h3><a href="https://www.policymap.com/blog/data-driven-development-uli-washingtons-future-forum">Data-Driven Development in D.C.</a></h3><p class="meta">LIHTC and Opportunity Zones against affordability need, Future Forum panel.</p></li>
+</ul>
