@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jacindalinderman",
+  "compatibility_date": "2026-12-01",
+  // Static site only: build with ./build.sh, then `npx wrangler deploy`.
+  "assets": {
+    "directory": "public",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "jacindalinderman.me", "custom_domain": true },
+    { "pattern": "www.jacindalinderman.me", "custom_domain": true }
+  ]
+}

@@ -10,7 +10,24 @@
       <a class="btn" href="mailto:hello@jacindalinderman.me">Get in touch</a>
     </div>
   </div>
-  <!-- include:hexmap -->
+  <dialog id="victory" class="victory" aria-labelledby="victory-title">
+    <p class="eyebrow">Victory</p>
+    <h2 id="victory-title">Domination victory!</h2>
+    <p id="victory-text">You took every neighborhood in Philadelphia. Wanna play Civ with me?</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:hello@jacindalinderman.me?subject=Let%27s%20play%20Civ">Email me</a>
+      <form method="dialog"><button class="btn">One more turn</button></form>
+    </div>
+  </dialog>
+  <figure class="hexmap-wrap" style="margin:0">
+    <!-- include:hexmap -->
+    <figcaption class="hud" aria-live="polite">
+      <span class="hud-stats"><b id="hud-turn">Turn 1</b> · <span id="hud-hoods">0/17</span> neighborhoods</span>
+      <span class="hud-tip" id="hud-tip">Tap a hex to march your Data Analyst</span>
+    </figcaption>
+    <div class="toast" id="toast" role="status"></div>
+  </figure>
+  <script src="/game.js" defer></script>
 </section>
 
 <div class="stats" aria-label="At a glance">
@@ -19,6 +36,15 @@
   <div class="stat"><b>329K</b><span>public data sources cataloged</span></div>
   <div class="stat"><b>~300</b><span>tests on a production pipeline</span></div>
 </div>
+
+<h2 id="about">About me</h2>
+<section class="about">
+  <img src="/img/jacinda.jpg" alt="Jacinda Linderman" width="400" height="400" loading="lazy">
+  <div>
+    <p>I'm a Senior Data Analyst at PolicyMap in Philadelphia, where I've worked since 2021. I came to data through public policy: a BA in Political Science and a Master of Public Policy with a GIS certificate from Temple University, plus a stint in City Council.</p>
+    <p>My work sits where affordable housing, community development and health data meet: client analysis, published research and talks, and more and more the engineering behind it, from Snowflake pipelines to putting AI to work on real data.</p>
+  </div>
+</section>
 
 <h2>What I work on</h2>
 <div class="focus">
