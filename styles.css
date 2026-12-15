@@ -201,6 +201,12 @@ p { margin: 0 0 1rem; text-wrap: pretty; }
 .stat span { display: block; font-size: .85rem; line-height: 1.4; color: var(--muted); margin-top: .3rem; }
 @media (min-width: 40rem) { .stats { grid-template-columns: repeat(4, 1fr); } }
 
+/* talks + publications strip */
+.proof { margin: 1.1rem 0 0; font-size: .9rem; color: var(--muted); }
+.proof p { display: grid; grid-template-columns: 6.5rem 1fr; align-items: baseline; margin: 0 0 .4rem; }
+.proof strong { font: 600 .68rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.proof a { color: inherit; text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent); text-underline-offset: .18em; }
+
 /* focus areas */
 .focus { display: grid; gap: 1rem; }
 .focus div { padding-top: .9rem; border-top: 2px solid var(--teal); }
