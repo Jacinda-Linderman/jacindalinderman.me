@@ -9,8 +9,9 @@ Plain HTML and CSS with a little JavaScript. No framework, no trackers, no exter
 The home page map is Philadelphia drawn as hexes, generated from Census TIGER boundaries:
 
 - Land hexes are hex centres inside Philadelphia County. The Schuylkill and Delaware are traced along their banks and thinned to a single chain of hexes with a shortest-path search.
-- Your "Data Analyst" unit starts in Center City. Click or tap a hex to march there, one tile per turn. Territory spreads as you go, and entering a neighborhood captures it.
-- Take all of them for a domination victory.
+- Your "Data Analyst" unit starts in Center City. Click or tap a hex to march there by the fastest route: 1 tile a turn on foot, 3 on a highway (I-95, I-76, I-676, Roosevelt Blvd), 4 on the subway (Broad Street and Market-Frankford lines).
+- Entering a neighborhood captures it, claims every tile within two hexes, and collects its yield (+5 Beer in Fishtown, +3 Joy in South Philly…).
+- Take all 17 for a domination victory.
 
 `data-src/hexmap.py` builds the map (`_hexmap.svg`); `game.js` runs the game.
 

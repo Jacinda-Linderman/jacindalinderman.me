@@ -164,6 +164,70 @@ for name, kind, lon, lat in DISTRICTS:
     district[k] = (name, kind)
 tiles[(0, 0)] = "land"
 
+# ---------------- highways and subways ----------------
+roads_gdf = get("https://www2.census.gov/geo/tiger/TIGER2019/ROADS/tl_2019_42101_roads.zip").to_crs(2272)
+HIGHWAYS = [("95", "I-95", roads_gdf.FULLNAME == "I- 95"),
+            ("76", "I-76", roads_gdf.FULLNAME == "I- 76"),
+            ("676", "I-676", roads_gdf.FULLNAME == "I- 676"),
+            ("1", "Roosevelt Blvd", roads_gdf.FULLNAME.isin(["Roosevelt Blvd", "US Hwy 1"]) & roads_gdf.MTFCC.isin(["S1100", "S1200"]))]
+to_ft = Transformer.from_crs(4326, 2272, always_xy=True).transform
+from shapely.geometry import LineString
+STATIONS = {
+  "BSL": [(-75.1366, 40.0414), (-75.1446, 40.0390), (-75.1515, 40.0090), (-75.1545, 39.9963), (-75.1580, 39.9797),
+          (-75.1610, 39.9620), (-75.1636, 39.9524), (-75.1655, 39.9446), (-75.1673, 39.9356), (-75.1696, 39.9246),
+          (-75.1716, 39.9167), (-75.1726, 39.9055)],
+  "MFL": [(-75.2464, 39.9629), (-75.2251, 39.9601), (-75.2143, 39.9590), (-75.2020, 39.9575), (-75.1897, 39.9560),
+          (-75.1830, 39.9547), (-75.1650, 39.9525), (-75.1534, 39.9512), (-75.1435, 39.9497), (-75.1406, 39.9605),
+          (-75.1361, 39.9688), (-75.1338, 39.9787), (-75.1316, 39.9853), (-75.1272, 39.9887), (-75.1226, 39.9914),
+          (-75.1135, 39.9965), (-75.1075, 40.0010), (-75.0963, 40.0058), (-75.0888, 40.0110), (-75.0838, 40.0166),
+          (-75.0778, 40.0230)],
+}
+def chain_along(line, pool_ok):
+    """Hexes along a line, thinned to one connected chain between its two ends (land only)."""
+    pts = [line.interpolate(d) for d in range(0, int(line.length), 300)]
+    hexes = [hex_at(p.x, p.y) for p in pts]
+    hexes = [h for h in hexes if pool_ok(h)]
+    if len(hexes) < 2:
+        return []
+    a, b = hexes[0], hexes[-1]
+    def cost(k):
+        return 1 + 3 * Point(*centre_ft(*k)).distance(line) / HEX_FT + (4 if tiles.get(k) == "water" else 0)
+    best, prev, pq = {a: 0}, {}, [(0, a)]
+    while pq:
+        c, k = heapq.heappop(pq)
+        if k == b: break
+        if c > best.get(k, 1e18): continue
+        for dq, dr in NB6:
+            n = (k[0] + dq, k[1] + dr)
+            if not pool_ok(n): continue
+            nc = c + cost(n)
+            if nc < best.get(n, 1e18):
+                best[n] = nc; prev[n] = k; heapq.heappush(pq, (nc, n))
+    if b not in best: return []
+    path, k = [b], b
+    while k != a:
+        k = prev[k]; path.append(k)
+    return path[::-1]
+from shapely.ops import linemerge
+land_ok = lambda k: k in tiles   # roads may bridge a river tile (cost penalty above)
+road_of, routes = {}, []
+for code, name, mask in HIGHWAYS:
+    geom = linemerge(unary_union(list(roads_gdf[mask].geometry)))
+    lines = [geom] if geom.geom_type == "LineString" else sorted(geom.geoms, key=lambda g: -g.length)
+    # use the longest continuous run (dual carriageways merge into near-parallel lines; one is enough)
+    main = lines[0]
+    if main.length < 8000:
+        continue
+    chain = chain_along(main, land_ok)
+    routes.append(("road", code, name, chain))
+    for k in chain: road_of.setdefault(k, set()).add(code)
+transit_of = {}
+for line_name, stops in STATIONS.items():
+    line = LineString([to_ft(*s) for s in stops])
+    chain = chain_along(line, lambda k: k in tiles)
+    routes.append(("transit", line_name, {"BSL": "Broad Street Line", "MFL": "Market-Frankford Line"}[line_name], chain))
+    for k in chain: transit_of.setdefault(k, set()).add(line_name)
+
 def centre(q, r):
     return R * SQ3 * (q + r / 2), R * 1.5 * r
 
@@ -194,7 +258,10 @@ for (q, r), t in sorted(tiles.items(), key=lambda kv: (kv[0][1], kv[0][0])):
     elif (q, r) != (0, 0):
         title = ""
     tt = f"<title>{title}</title>" if title else ""
-    out.append(f'<polygon class="{cls}" data-q="{q}" data-r="{r}" data-d="{dist(q, r)}" points="{pts}">{tt}</polygon>')
+    extra = ""
+    if (q, r) in road_of: extra += f' data-road="{" ".join(sorted(road_of[(q, r)]))}"'
+    if (q, r) in transit_of: extra += f' data-transit="{" ".join(sorted(transit_of[(q, r)]))}"'
+    out.append(f'<polygon class="{cls}" data-q="{q}" data-r="{r}" data-d="{dist(q, r)}"{extra} points="{pts}">{tt}</polygon>')
 out.append('</g>')
 def svg_path(geom):
     geom = geom.simplify(120)
@@ -204,10 +271,10 @@ def svg_path(geom):
         for ring in [poly.exterior] + list(poly.interiors):
             d += "M" + "L".join(f"{(x-ox)*R/HEX_FT:.1f},{(oy-y)*R/HEX_FT:.1f}" for x, y in ring.coords) + "Z"
     return d
-LABEL_POS = {"West Philly": "left", "Old City": "right", "North Philly": "above", "Fishtown": "right",
+LABEL_POS = {"West Philly": "left", "Old City": "right", "North Philly": "left", "Fishtown": "right",
              "Northern Liberties": "right", "Manayunk": "left", "Fairmount Park": "left", "Germantown": "right",
              "Northeast": "below", "South Philly": "below", "Airport": "left", "Chestnut Hill": "left",
-             "Kensington": "right", "Frankford": "right", "Somerton": "right", "Overbrook": "above",
+             "Kensington": "right", "Frankford": "right", "Somerton": "right", "Overbrook": "below",
              "Southwest": "left", "Navy Yard": "right"}
 ICON = {
   "eagle": '<path d="M-6.2,-2.2c2.2,-.2 3.8,.4 5,1.6l.8,-2.6c.4,-1 1.6,-1.6 2.6,-1.2l1.6,.6l-1.4,.6l-.2,1.4c1.2,.2 2.2,.8 3,1.8c-1.6,-.4 -3,-.2 -4.2,.6l.6,3.4l-1.4,-1.8l-1.2,2l-.2,-2.6c-1.8,-.6 -3.6,-1.8 -5,-3.8z"/>',
@@ -238,6 +305,18 @@ for (q, r), (name, kind) in district.items():
     else: tx, ty, anc = x + R + 1, y + 2, "start"
     out.append(f'<text class="d-name" x="{tx:.1f}" y="{ty:.1f}" text-anchor="{anc}">{name}</text>')
 out.append('</g>')
+out.append('<g class="routes" aria-hidden="true">')
+for kind, code, name, chain in routes:
+    if len(chain) < 2: continue
+    d = "M" + "L".join(f"{centre(*k)[0]:.1f},{centre(*k)[1]:.1f}" for k in chain)
+    cls = f"road" if kind == "road" else f"transit t-{code.lower()}"
+    out.append(f'<path class="{cls}" d="{d}"/>')
+for kind, code, name, chain in routes:
+    if kind != "road" or len(chain) < 4: continue
+    mx, my = centre(*chain[2 * len(chain) // 3])
+    w = 5 + 3.2 * len(code)
+    out.append(f'<g class="shield" transform="translate({mx:.1f} {my:.1f})"><rect x="{-w/2:.1f}" y="-4.2" width="{w:.1f}" height="8.4" rx="2"/><text y="2.6" text-anchor="middle">{code}</text></g>')
+out.append('</g>')
 out.append('<path class="border"/>')
 out.append('<g class="city" aria-hidden="true">'
            '<rect x="-6" y="-0.5" width="4.4" height="4.4"/><path d="M-6.5,-0.5l2.7,-2.6l2.7,2.6z"/>'
@@ -251,4 +330,4 @@ out.append('</svg>')
 here = os.path.dirname(os.path.abspath(__file__))
 open(os.path.join(here, "..", "_hexmap.svg"), "w").write("\n".join(out))
 n_w = sum(1 for t in tiles.values() if t == "water")
-print(sorted(district.values()), "\n", len(tiles), "tiles,", n_w, "water; viewBox", vb, "; max ring", max(dist(*t) for t in tiles))
+print([(k, n, len(c)) for k, _, n, c in routes], "\n", len(tiles), "tiles,", n_w, "water; viewBox", vb, "; max ring", max(dist(*t) for t in tiles))

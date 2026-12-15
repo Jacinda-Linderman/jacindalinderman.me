@@ -316,3 +316,18 @@ p { margin: 0 0 1rem; text-wrap: pretty; }
 .toast b { color: var(--accent); }
 @media (prefers-color-scheme: dark) { .toast b { color: var(--accent); } }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.hexmap .routes { pointer-events: none; }
+.hexmap .road { fill: none; stroke: color-mix(in srgb, var(--ink) 55%, var(--paper)); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
+.hexmap .transit { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 4 2.2; }
+.hexmap .t-mfl { stroke: #2f80d1; }
+.hexmap .t-bsl { stroke: #e07b1a; }
+.hexmap .shield rect { fill: var(--paper); stroke: color-mix(in srgb, var(--ink) 60%, var(--paper)); stroke-width: .7; }
+.hexmap .shield text { font: 700 5px var(--sans); fill: var(--ink); }
+.hexmap .yield { pointer-events: none; transition: opacity .5s, transform .5s; }
+.hexmap .yield rect { fill: var(--teal); }
+.hexmap .yield text { font: 700 4.6px var(--sans); fill: var(--paper); letter-spacing: .02em; }
+.hexmap .yield.collected { opacity: 0; }
+.hud .legend { display: flex; gap: .8rem; align-items: center; }
+.hud .lg { display: inline-flex; align-items: center; gap: .3rem; }
+.hud .lg i { display: inline-block; width: 1rem; height: 0; border-top: 2px dashed; }
