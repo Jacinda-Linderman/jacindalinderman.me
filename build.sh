@@ -14,6 +14,6 @@ for f in src/*.html; do
   body=${body//<!-- include:hexmap -->/$(cat _hexmap.svg)}
   { print -r -- "$hdr"; print -r -- "$body"; cat _footer.html; } > "public/$name"
 done
-cp styles.css game.js favicon.svg favicon-32.png apple-touch-icon.png public/
+cp styles.css favicon.svg favicon-32.png apple-touch-icon.png public/
 cp -R files img public/
 echo "built: $(ls public/*.html | wc -l | tr -d ' ') pages"

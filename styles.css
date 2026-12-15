@@ -145,6 +145,7 @@ p { margin: 0 0 1rem; text-wrap: pretty; }
    Home hero
    ========================================================= */
 .hero { display: grid; gap: 1.5rem; align-items: center; }
+.hero > div { max-width: 44rem; }
 .hexmap { display: block; width: 100%; height: auto; }
 .hexmap { cursor: pointer; overflow: visible; }
 .hexmap polygon { stroke: var(--paper); stroke-width: 1.1; transition: fill .5s, filter .2s; }
@@ -176,7 +177,7 @@ p { margin: 0 0 1rem; text-wrap: pretty; }
   @keyframes found { 0% { filter: brightness(1.6); } 100% { filter: none; } }
 }
 @media (min-width: 48rem) {
-  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
+  .hero:has(.hexmap-wrap) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
   .hexmap-wrap { max-width: none; margin: 0 !important; }
 }
 
