@@ -1,6 +1,6 @@
 # jacindalinderman.me
 
-Personal site of Jacinda Linderman, geospatial data analyst and data engineer. Live at **https://jacindalinderman.me**.
+Personal site of Jacinda Linderman, geospatial data engineer. Live at **https://jacindalinderman.me**.
 
 Plain HTML and CSS with a little JavaScript. No framework, no trackers, no external fonts. Hosted on Cloudflare (Workers static assets).
 
