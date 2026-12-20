@@ -1,0 +1,48 @@
+<!-- title: Case study: automating client boundary uploads · Jacinda Linderman -->
+<!-- description: How a Python library cut client boundary file prep at PolicyMap from days to minutes, and the upload pipeline Jacinda Linderman is designing next. -->
+<p class="crumb"><a href="/work"><span aria-hidden="true">←</span> Work</a></p>
+<header class="page-head">
+  <p class="eyebrow">Case study · In progress</p>
+  <h1>From a client's boundary file to a published layer</h1>
+  <p class="lede">A Python library already turns a days-long manual job into minutes. Next I'm designing the pipeline that will run it on its own, with one human check before anything goes live.</p>
+</header>
+
+<div class="stats" role="group" aria-label="Results so far">
+  <div class="stat"><b>Minutes</b><span>to get a boundary file ready to load, down from days</span></div>
+  <div class="stat"><b>4 of 29</b><span>datasets in one client delivery caught with invalid geometry before loading</span></div>
+  <div class="stat"><b>1</b><span>human approval step in the pipeline design, and the only manual one</span></div>
+  <div class="stat"><b>Next</b><span>automated uploads: boundary files first, then indicators</span></div>
+</div>
+
+<h2>The problem</h2>
+<div class="prose">
+  <p>PolicyMap clients often bring their own geography, like service areas, districts or trade areas, and want our data summarized inside it. Every file arrived different: an unfamiliar projection, broken shapes, a format the loader couldn't take. An analyst opened each one, worked out what was wrong, fixed it, and wrote its metadata before the platform team could load it. The fixing was quick once you knew what to look for. The waiting and the diagnosing were what took days.</p>
+</div>
+
+<h2>Step one: a library the team uses today</h2>
+<div class="prose">
+  <p>I wrote the checks and fixes as a Python library on GeoPandas and shapely, with a small desktop app on top, so the team got the time savings without waiting for any cloud work. It turns any boundary file into a loader-ready bundle in minutes. On one client's delivery it flagged invalid geometry in 4 of 29 datasets, problems that would otherwise have surfaced after loading.</p>
+</div>
+
+<h2>Step two: the pipeline I'm designing</h2>
+<p class="meta">In design. The steps below are the plan; the cloud setup isn't settled yet.</p>
+<ol class="flow" role="list" aria-label="How a file will move through the pipeline">
+  <li><span class="tool">Upload</span><h3>A client file arrives</h3><p>The client uploads a boundary file to a storage inbox.</p></li>
+  <li><span class="tool">Trigger</span><h3>The arrival starts a run</h3><p>Nobody has to notice the file came in.</p></li>
+  <li><span class="tool">Python</span><h3>Validate and repair</h3><p>The library's checks run on the file: projection and geometry, with repairs for common problems such as invalid shapes.</p></li>
+  <li><span class="tool">Python</span><h3>Package</h3><p>It writes the loader-ready bundle: the data plus its metadata.</p></li>
+  <li class="manual"><span class="tool">Human review</span><h3>One approval</h3><p>A person checks the result before it reaches a client. This is the only manual step.</p></li>
+  <li><span class="tool">Platform loader</span><h3>Published</h3><p>The layer goes live for the client on PolicyMap.</p></li>
+</ol>
+
+<h2>Design choices</h2>
+<div class="prose">
+  <p><strong>Library first, cloud second.</strong> Shipping the logic as a library meant the team saved time right away, before any cloud work. The pipeline will share the same tested code.</p>
+  <p><strong>Keep one person in the loop, on purpose.</strong> The pipeline automates the diagnosis, which is the expensive part. The judgment call stays with a reviewer until the data shows which files can safely skip review.</p>
+</div>
+
+<h2>What's next</h2>
+<div class="prose">
+  <p>Boundary uploads first, then indicator uploads. After that, a boundary library of city council districts built on the 269 cities I've already verified, and auto-approval for clean files once review data shows it's safe.</p>
+  <p class="meta">Client details stay private. This describes the system, not anyone's data.</p>
+</div>

@@ -1,9 +1,11 @@
 <!-- title: Resume · Jacinda Linderman -->
+<!-- description: Resume of Jacinda Linderman, Data Engineer at PolicyMap: SQL, Snowflake, Python and GeoPandas, GIS and public data, and a Temple MPP with a GIS certificate. -->
 <header class="page-head resume-head">
   <div>
     <p class="eyebrow">Resume</p>
     <h1>Jacinda Linderman</h1>
     <p class="lede">Data engineer who builds the pipelines behind geospatial analysis.</p>
+    <p class="resume-contact"><a href="mailto:jacindalinderman@pm.me">jacindalinderman@pm.me</a> · Philadelphia · <a href="https://jacindalinderman.me/">jacindalinderman.me</a></p>
   </div>
   <a class="btn primary" href="/files/Jacinda_Linderman_Resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Download PDF</a>
 </header>
@@ -14,20 +16,22 @@
     <div class="role-head"><h3>Data Engineer</h3><span class="dates">Jan 2027 – Present</span></div>
     <p class="org"><a href="https://www.policymap.com/about/our-team#jacinda-linderman">PolicyMap</a> · Philadelphia</p>
     <ul>
-      <li>Promoted from Senior Data Analyst to automate PolicyMap's data ingestion: client data uploads (point and boundary uploads automated, indicators next), the boundary library, legacy client datasets and recurring public datasets.</li>
+      <li>Promoted from Senior Data Analyst to automate PolicyMap's data ingestion.</li>
+      <li>Automating client data uploads, starting with boundary files, then indicators.</li>
+      <li>Building the boundary library and automating legacy client datasets and recurring public datasets.</li>
     </ul>
   </section>
   <section class="role">
     <div class="role-head"><h3>Senior Data Analyst</h3><span class="dates">Jul 2024 – Dec 2026</span></div>
     <p class="org">PolicyMap · Philadelphia</p>
     <ul>
+      <li>Wrote the team's Python geospatial library and desktop app that turns any boundary file into a loader-ready bundle in minutes instead of days; on one client's delivery it caught invalid geometry in 4 of 29 datasets.</li>
       <li>Managed data delivery and analysis for 50+ enterprise clients in government, health care, finance, community development and higher education, including 3,664 polygons across 35 markets for a national community development organization.</li>
-      <li>Built and deployed to production an AWS pipeline (S3, ECS Fargate, EventBridge, IAM) that validates, repairs and packages client boundary files for loading, with one human approval step, shipped through the company's CI/CD.</li>
-      <li>Wrote the team's Python geospatial library and desktop app that turns any boundary file into a loader-ready bundle in minutes instead of days.</li>
       <li>Migrated most of the team's recurring client pipelines from SQL Server and SSIS to Snowflake, and handed two recurring jobs to a teammate with runbooks.</li>
       <li>Built national catalogs of local government data: 329,386 sources across 28,046 portals, and council districts verified in 269 cities.</li>
       <li>Co-led PolicyMap's Claude rollout and trained the data team; built a Claude API map-interpretation proof of concept and a site-builder prototype on PolicyMap's MCP server.</li>
-      <li>Co-author and lead GIS analyst on housing instability and mental health research under peer review at <em>Progress in Community Health Partnerships</em>; wrote the gerrymandering blog series; spoke at client and industry events, including ULI Washington, CTAA and Build Toledo.</li>
+      <li>Co-author and lead GIS analyst on housing instability and mental health research under peer review at <em>Progress in Community Health Partnerships</em>.</li>
+      <li>Wrote the gerrymandering blog series and spoke at client and industry events, including ULI Washington, CTAA and Build Toledo.</li>
       <li>Moved the data team's work tracking from Asana to Jira as admin, with 14 automation rules; mentored and onboarded new analysts.</li>
     </ul>
   </section>
@@ -54,14 +58,14 @@
 
 <h2>Skills</h2>
 <div class="skillset">
-  <div><h3>Languages &amp; data</h3><ul class="tags"><li>SQL</li><li>Snowflake</li><li>SQL Server</li><li>PostgreSQL</li><li>Python</li><li>pandas</li><li>GeoPandas</li><li>shapely</li><li>pytest</li><li>R</li><li>HTML/CSS</li></ul></div>
-  <div><h3>Cloud &amp; engineering</h3><ul class="tags"><li>AWS S3</li><li>ECS Fargate</li><li>EventBridge</li><li>IAM</li><li>SNS</li><li>Bitbucket Pipelines</li><li>OpenTofu</li><li>git</li><li>Jira</li></ul></div>
-  <div><h3>GIS &amp; public data</h3><ul class="tags"><li>QGIS</li><li>ArcGIS</li><li>ArcGIS REST</li><li>CARTO</li><li>Tableau</li><li>Census ACS</li><li>PL 94-171</li><li>Socrata</li><li>CKAN</li></ul></div>
-  <div><h3>AI</h3><ul class="tags"><li>Claude Code</li><li>Claude API</li><li>MCP</li></ul></div>
+  <div><h3>Languages &amp; data</h3><ul class="tags" role="list"><li>SQL</li><li>Snowflake</li><li>SQL Server</li><li>SSIS</li><li>PostgreSQL</li><li>Python</li><li>Jupyter</li><li>pandas</li><li>GeoPandas</li><li>shapely</li><li>pytest</li><li>R</li><li>HTML/CSS</li></ul></div>
+  <div><h3>Cloud &amp; engineering</h3><ul class="tags" role="list"><li>AWS S3</li><li>IAM</li><li>git</li><li>Bitbucket</li><li>Jira</li></ul></div>
+  <div><h3>GIS &amp; public data</h3><ul class="tags" role="list"><li>QGIS</li><li>ArcGIS</li><li>ArcGIS REST</li><li>CARTO</li><li>Tableau</li><li>Census ACS</li><li>PL 94-171</li><li>Socrata</li><li>CKAN</li></ul></div>
+  <div><h3>AI</h3><ul class="tags" role="list"><li>Claude Code</li><li>Claude API</li><li>MCP</li></ul></div>
 </div>
 
 <h2>Education</h2>
-<ul class="entries dated">
+<ul class="entries dated" role="list">
   <li><span class="year">2021</span><h3>Master of Public Policy &amp; Graduate Certificate in GIS</h3><p class="meta">Temple University</p></li>
   <li><span class="year">2020</span><h3>BA, Political Science</h3><p class="meta">Temple University</p></li>
 </ul>

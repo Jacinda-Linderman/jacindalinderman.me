@@ -1,0 +1,29 @@
+# Response headers for Cloudflare Workers static assets (copied into public/ by build.sh).
+# Format: https://developers.cloudflare.com/workers/static-assets/headers/
+# CSP allows the Cloudflare Web Analytics beacon (static.cloudflareinsights.com / cloudflareinsights.com).
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# HTML and styles.css keep Cloudflare's default (revalidate with ETag): they aren't fingerprinted.
+
+/img/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
+
+/favicon*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
+
+/apple-touch-icon.png
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
+
+/files/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400

@@ -1,0 +1,78 @@
+/* Parked map game styles: off the site, and build.sh does not ship this file.
+   To bring the game back, append this to styles.css (see README). */
+
+.hexmap { display: block; width: 100%; height: auto; }
+.hexmap { cursor: pointer; overflow: visible; }
+.hexmap polygon { stroke: var(--paper); stroke-width: 1.1; transition: fill .5s, filter .2s; }
+.hexmap .t-land  { fill: color-mix(in srgb, var(--teal) 26%, var(--paper)); }
+.hexmap .t-water { fill: color-mix(in srgb, var(--teal) 60%, #3d8fd1 40%); }
+.hexmap .t-water.own { fill: color-mix(in srgb, var(--accent) 40%, color-mix(in srgb, var(--teal) 60%, #3d8fd1 40%)); }
+.hexmap .t-district { fill: color-mix(in srgb, var(--teal) 48%, var(--paper)); }
+.hexmap .t-district.own { fill: color-mix(in srgb, var(--accent) 55%, var(--paper)); }
+.hexmap .marks, .hexmap .labels { pointer-events: none; }
+.hexmap .m-wave { fill: none; stroke: var(--paper); stroke-width: .8; opacity: .55; stroke-linecap: round; }
+.hexmap .icon { fill: var(--paper); stroke: none; }
+.hexmap .i-train path { stroke: var(--paper); fill: none; }
+.hexmap .icon .cut { fill: color-mix(in srgb, var(--teal) 48%, var(--paper)); }
+.hexmap .i-port path, .hexmap .i-campus path:last-child { fill: none; stroke: var(--paper); stroke-width: 1.2; stroke-linecap: round; }
+.hexmap .d-name { font: 600 6.4px var(--sans); letter-spacing: .04em; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+.hexmap .t-city  { fill: var(--accent); }
+.hexmap .own:not(.t-city) { fill: color-mix(in srgb, var(--accent) 30%, var(--paper)); }
+.hexmap .own.pop { animation: claim .45s ease-out; transform-box: fill-box; transform-origin: center; }
+@keyframes claim { 0% { transform: scale(.4); filter: brightness(1.4); } 70% { transform: scale(1.08); } 100% { transform: none; filter: none; } }
+.hexmap .tiles polygon:hover { filter: brightness(.92); }
+.hexmap .border { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; pointer-events: none; }
+.hexmap .city { fill: var(--paper); pointer-events: none; }
+.hexmap .city .door { fill: var(--accent); }
+.hexmap .city-name { font: 600 7.5px var(--sans); letter-spacing: .08em; text-transform: uppercase; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 2.5px; pointer-events: none; }
+.hexmap-wrap { display: block; width: 100%; max-width: 26rem; margin: .5rem auto 0 !important; -webkit-tap-highlight-color: transparent; }
+@media (max-width: 47.99rem) { .hexmap .d-name { font-size: 7.6px; } .hexmap .city-name { font-size: 9px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hexmap .t-city { animation: found 2.4s ease-out 1; transform-box: fill-box; transform-origin: center; }
+  @keyframes found { 0% { filter: brightness(1.6); } 100% { filter: none; } }
+}
+@media (min-width: 48rem) {
+  .hero:has(.hexmap-wrap) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
+  .hexmap-wrap { max-width: none; margin: 0 !important; }
+}
+/* easter egg */
+.victory { max-width: 26rem; width: calc(100% - 2.5rem); border: 1px solid var(--rule); border-top: 4px solid var(--accent); border-radius: 6px; background: var(--card); color: var(--ink); padding: 1.75rem 1.75rem 1.5rem; box-shadow: var(--shadow); text-align: center; }
+.victory::backdrop { background: rgb(8 20 28 / .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.victory h2 { margin: 0 0 .6rem; font-size: 1.5rem; display: block; }
+.victory h2::after { display: none; }
+.victory .actions { justify-content: center; margin-top: 1.25rem; }
+.victory form { margin: 0; }
+.victory button { font: inherit; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) { .victory[open] { animation: rise .35s ease-out; } @keyframes rise { from { opacity: 0; transform: translateY(12px) scale(.97); } } }
+/* map game */
+.hexmap-wrap { position: relative; }
+.hexmap .unit { pointer-events: none; transition: transform .24s ease-in-out; }
+.hexmap .u-shadow { fill: rgb(0 0 0 / .18); }
+.hexmap .u-body { fill: var(--ink); stroke: var(--paper); stroke-width: 1.4; }
+.hexmap .u-pole { stroke: var(--paper); stroke-width: 1; }
+.hexmap .u-flag { fill: var(--accent); stroke: var(--paper); stroke-width: .5; }
+.hexmap .u-chart { stroke: var(--accent); stroke-width: 1.3; stroke-linecap: round; }
+.hexmap .t-district.captured { fill: var(--accent); }
+.hud { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; margin-top: .5rem; font-size: .8rem; color: var(--muted); }
+.hud b { color: var(--ink); font-weight: 600; }
+.toast { position: absolute; left: 50%; bottom: 2.4rem; transform: translate(-50%, 8px); opacity: 0; pointer-events: none;
+  background: var(--ink); color: var(--paper); font-size: .85rem; line-height: 1.35; padding: .55rem .9rem; border-radius: 4px;
+  box-shadow: var(--shadow); width: max-content; max-width: 92%; text-align: center; transition: opacity .25s, transform .25s; }
+.toast b { color: var(--accent); }
+@media (prefers-color-scheme: dark) { .toast b { color: var(--accent); } }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.hexmap .routes { pointer-events: none; }
+.hexmap .road { fill: none; stroke: color-mix(in srgb, var(--ink) 55%, var(--paper)); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
+.hexmap .transit { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 4 2.2; }
+.hexmap .t-mfl { stroke: #2f80d1; }
+.hexmap .t-bsl { stroke: #e07b1a; }
+.hexmap .shield rect { fill: var(--paper); stroke: color-mix(in srgb, var(--ink) 60%, var(--paper)); stroke-width: .7; }
+.hexmap .shield text { font: 700 5px var(--sans); fill: var(--ink); }
+.hexmap .yield { pointer-events: none; transition: opacity .5s, transform .5s; }
+.hexmap .yield rect { fill: var(--teal); }
+.hexmap .yield text { font: 700 4.6px var(--sans); fill: var(--paper); letter-spacing: .02em; }
+.hexmap .yield.collected { opacity: 0; }
+.hud .legend { display: flex; gap: .8rem; align-items: center; }
+.hud .lg { display: inline-flex; align-items: center; gap: .3rem; }
+.hud .lg i { display: inline-block; width: 1rem; height: 0; border-top: 2px dashed; }

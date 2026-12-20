@@ -1,78 +1,87 @@
-<!-- title: Jacinda Linderman -->
+<!-- title: Jacinda Linderman · Data Engineer -->
+<!-- description: Jacinda Linderman is a Data Engineer at PolicyMap in Philadelphia, building geospatial pipelines and applied AI for housing, health and community data. -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","@id":"https://jacindalinderman.me/#website","url":"https://jacindalinderman.me/","name":"Jacinda Linderman","inLanguage":"en"},
+ {"@type":"Person","@id":"https://jacindalinderman.me/#person","name":"Jacinda Linderman","url":"https://jacindalinderman.me/","image":"https://jacindalinderman.me/img/jacinda.jpg","jobTitle":"Data Engineer","worksFor":{"@type":"Organization","name":"PolicyMap","url":"https://www.policymap.com/"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Temple University"},"address":{"@type":"PostalAddress","addressLocality":"Philadelphia","addressRegion":"PA"},"sameAs":["https://www.linkedin.com/in/jacindalinderman/"],"knowsAbout":["Data engineering","Geospatial analysis","GIS","Housing policy","Health data","Applied AI"]}
+]}
+</script>
 <section class="hero">
   <div>
     <p class="eyebrow">Data engineering · GIS · Applied AI</p>
     <h1>Data and maps for where to invest, and who it reaches.</h1>
-    <p class="lede">I'm Jacinda, a Data Engineer at PolicyMap. I spent five years on the analysis side of housing, health and community investment data. Now I build the pipelines that deliver it.</p>
+    <p class="lede">I'm Jacinda, a Data Engineer at PolicyMap. I build the pipelines that turn raw client and public data into published maps, after five years on the analysis side of housing, health and community investment data.</p>
+    <ul class="tags stack" role="list" aria-label="Tools I use"><li>Python</li><li>SQL</li><li>Snowflake</li><li>AWS</li><li>GeoPandas</li><li>QGIS</li><li>Claude API</li></ul>
     <div class="actions">
-      <a class="btn primary" href="/resume.html">View resume</a>
-      <a class="btn" href="/work.html">See my work</a>
+      <a class="btn primary" href="/resume">View resume</a>
+      <a class="btn" href="/work">See my work</a>
       <a class="btn" href="mailto:hello@jacindalinderman.me">Get in touch</a>
     </div>
   </div>
 </section>
 
-<div class="stats" aria-label="At a glance">
+<div class="stats" role="group" aria-label="At a glance">
   <div class="stat"><b>50+</b><span>enterprise clients in government, health care and finance</span></div>
-  <div class="stat"><b>Minutes</b><span>to turn a client boundary file into a loader-ready layer, down from days</span></div>
+  <div class="stat"><b>Minutes</b><span>to prepare a client boundary file for loading, down from days</span></div>
   <div class="stat"><b>329K</b><span>public data sources cataloged across 28K portals</span></div>
-  <div class="stat"><b>35 markets</b><span>3,664 polygons delivered for one national client</span></div>
+  <div class="stat"><b>3,664</b><span>polygons across 35 markets delivered for one national client</span></div>
 </div>
 
 <div class="proof">
-  <p><strong>Talks</strong><span>ULI Washington · CTAA Expo · Build Toledo Housing Summit · Temple University</span></p>
-  <p><strong>Published</strong><span><a href="/work.html#writing">11 PolicyMap analyses</a>, including a three-part gerrymandering series</span></p>
-  <p><strong>Research</strong><span><a href="/research.html">Co-authored study of housing instability and mental health</a>, under peer review</span></p>
+  <p><strong>Case study</strong><span><a href="/pipeline">How I'm automating client boundary uploads</a></span></p>
+  <p><strong>Talks</strong><span>ULI Washington · CTAA Expo · Build Toledo · Temple University</span></p>
+  <p><strong>Published</strong><span><a href="/work#writing">11 PolicyMap analyses</a>, including a three-part gerrymandering series</span></p>
+  <p><strong>Research</strong><span><a href="/research">Co-authored study of housing instability and mental health</a>, under peer review</span></p>
 </div>
 
 <h2 id="about">About me</h2>
 <section class="about">
-  <img src="/img/jacinda.jpg" alt="Jacinda Linderman" width="400" height="400" loading="lazy">
+  <img src="/img/jacinda.webp" alt="Jacinda Linderman" width="288" height="288" loading="lazy" decoding="async">
   <div>
-    <p>I'm a Data Engineer at PolicyMap in Philadelphia, where I've worked since 2021, first as an analyst. I came to data through public policy: a BA in Political Science and a Master of Public Policy with a GIS certificate from Temple University, plus a stint in City Council.</p>
-    <p>My work sits where affordable housing, community development and health data meet. I started with client analysis, published research and talks. Now the engineering behind it is my job, from Snowflake pipelines and automated client data uploads to putting AI to work on real data.</p>
+    <p>I'm a Data Engineer at PolicyMap in Philadelphia, where I've worked since 2021, first as an analyst. I came to data through public policy: a BA in Political Science and a Master of Public Policy with a GIS certificate from Temple University, plus a legislative internship in Philadelphia City Council.</p>
+    <p>My work sits where affordable housing, community development and health data meet. I started on the analysis side, with client work, research, writing and talks. Now the engineering behind it is my job, from Snowflake pipelines and client upload automation to putting AI to work on real data.</p>
   </div>
 </section>
 
 <h2>What I work on</h2>
 <div class="focus">
-  <div><h3>Housing &amp; community development</h3><p>LIHTC, Opportunity Zones, redlining, neighborhood change.</p></div>
+  <div><h3>Housing &amp; community development</h3><p>Low-Income Housing Tax Credits, Opportunity Zones, redlining, neighborhood change.</p></div>
   <div><h3>Health data</h3><p>Medicaid, rural health, access and the geography of care.</p></div>
-  <div><h3>Data engineering &amp; AI</h3><p>Snowflake, AWS pipelines, and putting Claude to work on real data.</p></div>
+  <div><h3>Data engineering &amp; AI</h3><p>Snowflake pipelines, upload automation, and putting Claude to work on real data.</p></div>
 </div>
 
 <h2>Selected work</h2>
 <div class="cards two">
   <article class="card">
     <div class="kicker">Engineering</div>
-    <h3><a class="stretch" href="/work.html#pipeline">Boundary data pipeline on AWS</a></h3>
-    <p>Validates, repairs and packages client boundary files, with one human approval step. In production behind CI/CD.</p>
-    <ul class="tags"><li>Python</li><li>GeoPandas</li><li>AWS</li></ul>
+    <h3><a class="stretch" href="/pipeline">Boundary file automation</a></h3>
+    <p>A Python library and desktop app that get a client's boundary file ready to load in minutes instead of days. Next, a pipeline that runs it automatically, with one human check. <span class="more">Case study <span aria-hidden="true">→</span></span></p>
+    <ul class="tags" role="list"><li>Python</li><li>GeoPandas</li><li>shapely</li></ul>
   </article>
   <article class="card">
     <div class="kicker">Applied AI</div>
-    <h3><a class="stretch" href="/work.html#ai">AI map interpretation</a></h3>
-    <p>A Claude API proof of concept that reads a map and explains what it shows, plus a prototype on PolicyMap's MCP server. I also co-lead the company's Claude rollout.</p>
-    <ul class="tags"><li>Claude API</li><li>MCP</li></ul>
+    <h3><a class="stretch" href="/work#ai">AI map interpretation</a></h3>
+    <p>A Claude API proof of concept that reads a map and explains what it shows, plus a prototype on PolicyMap's MCP server. I also co-lead PolicyMap's Claude rollout.</p>
+    <ul class="tags" role="list"><li>Claude API</li><li>MCP</li></ul>
   </article>
   <article class="card">
     <div class="kicker">Data</div>
-    <h3><a class="stretch" href="/work.html#catalog">Local government data catalog</a></h3>
+    <h3><a class="stretch" href="/work#catalog">Local government data catalog</a></h3>
     <p>Open-data sources from 28,046 portals, plus council districts verified in 269 cities, with a refresh check that re-verified 275 maps and raised no false alarms.</p>
-    <ul class="tags"><li>Python</li><li>Open data APIs</li></ul>
+    <ul class="tags" role="list"><li>Python</li><li>Open data APIs</li></ul>
   </article>
   <article class="card">
     <div class="kicker">Migration</div>
-    <h3><a class="stretch" href="/work.html#snowflake">SQL Server to Snowflake</a></h3>
+    <h3><a class="stretch" href="/work#snowflake">SQL Server to Snowflake</a></h3>
     <p>Moved most of the team's recurring client pipelines off SQL Server and SSIS onto Snowflake, with runbooks so teammates run them.</p>
-    <ul class="tags"><li>Snowflake</li><li>SQL</li><li>SSIS</li></ul>
+    <ul class="tags" role="list"><li>Snowflake</li><li>SQL</li><li>SSIS</li></ul>
   </article>
 </div>
 
 <section class="callout">
   <h2>Get in touch</h2>
-  <p>I'm interested in data engineering, location intelligence and applied AI work, especially where it touches housing and health.</p>
-  <div class="actions" style="margin-top:.5rem">
+  <p>Happy to talk about geospatial pipelines, open data and applied AI, especially for housing and health. I also speak about housing and geospatial data at conferences and in classrooms.</p>
+  <div class="actions tight">
     <a class="btn primary" href="mailto:hello@jacindalinderman.me">Email me</a>
     <a class="btn" href="https://www.linkedin.com/in/jacindalinderman/">LinkedIn</a>
   </div>

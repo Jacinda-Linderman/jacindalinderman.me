@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- Share card for link previews (og:image). Regenerate img/og.png from the repo root:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu --hide-scrollbars \
+       --window-size=1200,630 --screenshot=img/og.png "file://$PWD/data-src/og-card.html" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: #0e2a3a; color: #e9f1f4; position: relative;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .contours { position: absolute; right: 0; bottom: 0; width: 1200px; height: 630px; color: #5fbfc0; opacity: .2; }
+  .wrap { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 300px; align-items: center; gap: 64px; padding: 0 96px; }
+  .eyebrow { font: 600 22px/1 -apple-system, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #f28db0; margin: 0 0 28px; }
+  h1 { font: 600 84px/1.04 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; letter-spacing: -.01em; margin: 0 0 26px; }
+  .role { font: 400 34px/1.35 "Iowan Old Style", Palatino, Georgia, serif; color: #e9f1f4; margin: 0 0 14px; }
+  .sub { font-size: 25px; line-height: 1.4; color: #9db4c1; margin: 0; max-width: 640px; }
+  .url { position: absolute; left: 96px; bottom: 52px; font: 22px/1 ui-monospace, "SF Mono", Menlo, monospace; color: #9db4c1; letter-spacing: .02em; }
+  .url b { color: #f28db0; font-weight: 400; }
+  img { width: 300px; height: 300px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 5px #f28db0, 0 24px 60px -20px rgb(0 0 0 / .6); }
+  .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: #c23b68; }
+</style>
+</head>
+<body>
+  <div class="bar"></div>
+  <svg class="contours" viewBox="0 0 1200 630" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M-20 620 C180 500 360 580 560 470 S900 380 1220 420"/>
+    <path d="M-20 580 C200 450 380 520 600 420 S940 320 1220 360"/>
+    <path d="M-20 540 C220 400 400 470 640 370 S960 262 1220 300"/>
+    <path d="M200 640 C360 560 520 610 700 540 S1000 470 1220 490"/>
+    <path d="M520 640 C640 600 780 625 920 585 S1120 550 1220 560"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Data engineering · GIS · Applied AI</p>
+      <h1>Jacinda Linderman</h1>
+      <p class="role">Data Engineer at PolicyMap</p>
+      <p class="sub">Geospatial pipelines for housing, health and community investment data.</p>
+    </div>
+    <img src="../img/jacinda.jpg" alt="">
+  </div>
+  <p class="url"><b>→</b> jacindalinderman.me</p>
+</body>
+</html>

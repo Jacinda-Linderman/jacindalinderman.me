@@ -1,13 +1,21 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{TITLE}}</title>
-<meta name="description" content="Jacinda Linderman: data engineer at PolicyMap, building geospatial pipelines for housing, health and community development data.">
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="{{CANON}}">{{ROBOTS}}
 <meta property="og:title" content="{{TITLE}}">
-<meta property="og:description" content="Geospatial data, pipelines and maps for housing, health and community investment.">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:url" content="{{CANON}}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Jacinda Linderman">
+<meta property="og:image" content="https://jacindalinderman.me/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jacinda Linderman, Data Engineer at PolicyMap">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f3f6f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1821" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/styles.css">
@@ -19,15 +27,15 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="sidebar">
   <a class="brand" href="/">
-    <img class="brand-mark" src="/img/jacinda.jpg" alt="" width="64" height="64">
+    <img class="brand-mark" src="/img/jacinda.webp" alt="" width="64" height="64" decoding="async">
     <span>Jacinda Linderman</span>
   </a>
-  <p class="sidebar-role">Data engineer at PolicyMap. Geospatial pipelines for housing, health and community development data. Philadelphia.</p>
+  <p class="sidebar-role">Data Engineer at PolicyMap. Geospatial pipelines for housing, health and community development data. Philadelphia.</p>
   <nav class="site-nav" aria-label="Main">
     <a href="/"{{NAV_index}}>Home</a>
-    <a href="/work.html"{{NAV_work}}>Work</a>
-    <a href="/research.html"{{NAV_research}}>Research</a>
-    <a href="/resume.html"{{NAV_resume}}>Resume</a>
+    <a href="/work"{{NAV_work}}>Work</a>
+    <a href="/research"{{NAV_research}}>Research</a>
+    <a href="/resume"{{NAV_resume}}>Resume</a>
   </nav>
   <div class="sidebar-links">
     <a href="mailto:hello@jacindalinderman.me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
