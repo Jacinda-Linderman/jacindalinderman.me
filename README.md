@@ -41,6 +41,8 @@ npx wrangler dev --port 8765           # preview at http://localhost:8765, same 
 npx wrangler deploy        # publish (needs Cloudflare access)
 ```
 
+The resume PDF comes from `drafts/resume/site-resume.docx` (gitignored, local only). Edit the docx, then run `drafts/resume/make-pdf.sh`: it converts with LibreOffice using the bundled Lato fonts, strips the PDF metadata, and writes `files/Jacinda_Linderman_Resume.pdf` only if the result is one page, all Lato, with clean metadata and no phone number.
+
 Links are extensionless (`/work`, not `/work.html`) because Cloudflare serves the clean URL and redirects the `.html` one, so a plain static server won't follow them; use `wrangler dev` to preview.
 
 ### Adding a page
