@@ -37,7 +37,7 @@ build.sh      assembles everything into public/
 
 ```sh
 ./build.sh                 # -> public/ (builds in a temp dir, swaps in only on success)
-npx wrangler dev --port 8765           # preview at http://localhost:8765, same routing and headers as production
+npx wrangler dev --port 8766           # preview at http://localhost:8766, same routing and headers as production
 npx wrangler deploy        # publish (needs Cloudflare access)
 ```
 
